@@ -1,0 +1,449 @@
+{
+  "incident": {
+    "id": 2,
+    "source_ip": "192.168.1.136",
+    "first_seen": "2026-03-17T10:14:28.332000Z",
+    "last_seen": "2026-03-17T10:18:28.919000Z",
+    "total_event_count": 402,
+    "attack_duration_seconds": 240,
+    "attempts_per_minute": 100.5
+  },
+  "alert_count": 5,
+  "alerts": [
+    {
+      "alert_id": "e124e0e8c43e7c15c43fcb9c440297c0d78c447b35036b371e6486487090073e",
+      "rule_name": "SSH Authentication",
+      "attack_type": "brute_force",
+      "source_ip": "192.168.1.136",
+      "severity": "high",
+      "derived_severity": "high",
+      "risk_score": 73,
+      "status": "open",
+      "rule_query": "event.dataset : \"system.auth\" AND event.outcome : \"failure\" ",
+      "event_count": 73,
+      "threshold": 10,
+      "aggregation_field": "source.ip",
+      "first_seen": "2026-03-17T10:13:24.000Z",
+      "last_seen": "2026-03-17T10:14:28.362Z",
+      "created_at": "2026-03-17T10:14:28.332Z",
+      "reason": "event with source 192.168.1.136 created high alert SSH Authentication.",
+      "ip_reputation": null,
+      "geo_location": null
+    },
+    {
+      "alert_id": "871502f5233c4e66bcc5330915e07452749d6775c6fa3d49962d1dde95fe94e8",
+      "rule_name": "SSH Authentication",
+      "attack_type": "brute_force",
+      "source_ip": "192.168.1.136",
+      "severity": "high",
+      "derived_severity": "high",
+      "risk_score": 73,
+      "status": "open",
+      "rule_query": "event.dataset : \"system.auth\" AND event.outcome : \"failure\" ",
+      "event_count": 77,
+      "threshold": 10,
+      "aggregation_field": "source.ip",
+      "first_seen": "2026-03-17T10:14:23.000Z",
+      "last_seen": "2026-03-17T10:15:28.642Z",
+      "created_at": "2026-03-17T10:15:28.609Z",
+      "reason": "event with source 192.168.1.136 created high alert SSH Authentication.",
+      "ip_reputation": null,
+      "geo_location": null
+    },
+    {
+      "alert_id": "dd0691938222555dcb6e599e0145525998a7699f7e0fbc9c73d5c97cd2552a74",
+      "rule_name": "SSH Authentication",
+      "attack_type": "brute_force",
+      "source_ip": "192.168.1.136",
+      "severity": "high",
+      "derived_severity": "high",
+      "risk_score": 73,
+      "status": "open",
+      "rule_query": "event.dataset : \"system.auth\" AND event.outcome : \"failure\" ",
+      "event_count": 83,
+      "threshold": 10,
+      "aggregation_field": "source.ip",
+      "first_seen": "2026-03-17T10:15:18.000Z",
+      "last_seen": "2026-03-17T10:16:28.687Z",
+      "created_at": "2026-03-17T10:16:28.656Z",
+      "reason": "event with source 192.168.1.136 created high alert SSH Authentication.",
+      "ip_reputation": null,
+      "geo_location": null
+    },
+    {
+      "alert_id": "c09dd79b7a0256d2568eb98d87eccd7d67513e7c7b3f6ebf6c0525dc3e1dc444",
+      "rule_name": "SSH Authentication",
+      "attack_type": "brute_force",
+      "source_ip": "192.168.1.136",
+      "severity": "high",
+      "derived_severity": "high",
+      "risk_score": 73,
+      "status": "open",
+      "rule_query": "event.dataset : \"system.auth\" AND event.outcome : \"failure\" ",
+      "event_count": 91,
+      "threshold": 10,
+      "aggregation_field": "source.ip",
+      "first_seen": "2026-03-17T10:16:23.000Z",
+      "last_seen": "2026-03-17T10:17:28.869Z",
+      "created_at": "2026-03-17T10:17:28.829Z",
+      "reason": "event with source 192.168.1.136 created high alert SSH Authentication.",
+      "ip_reputation": null,
+      "geo_location": null
+    },
+    {
+      "alert_id": "32e1e86e49c87a18e7b06259e12c8968e0dcc06517f938d9b52e0087c7c7251b",
+      "rule_name": "SSH Authentication",
+      "attack_type": "brute_force",
+      "source_ip": "192.168.1.136",
+      "severity": "high",
+      "derived_severity": "high",
+      "risk_score": 73,
+      "status": "open",
+      "rule_query": "event.dataset : \"system.auth\" AND event.outcome : \"failure\" ",
+      "event_count": 78,
+      "threshold": 10,
+      "aggregation_field": "source.ip",
+      "first_seen": "2026-03-17T10:17:24.000Z",
+      "last_seen": "2026-03-17T10:18:28.960Z",
+      "created_at": "2026-03-17T10:18:28.919Z",
+      "reason": "event with source 192.168.1.136 created high alert SSH Authentication.",
+      "ip_reputation": null,
+      "geo_location": null
+    }
+  ],
+  "sample_events": [
+    {
+      "agent": {
+        "name": "ubuntu",
+        "id": "36967fdb-d176-46bf-abd9-9ba614660113",
+        "type": "filebeat",
+        "ephemeral_id": "8b65e219-076f-4e19-b42e-772c6914d92b",
+        "version": "9.3.1"
+      },
+      "process": {
+        "name": "sshd"
+      },
+      "log": {
+        "file": {
+          "path": "/var/log/auth.log"
+        },
+        "offset": 4638399,
+        "syslog": {
+          "hostname": "ubuntu",
+          "appname": "sshd",
+          "procid": "34850"
+        }
+      },
+      "elastic_agent": {
+        "id": "36967fdb-d176-46bf-abd9-9ba614660113",
+        "version": "9.3.1",
+        "snapshot": false
+      },
+      "source": {
+        "address": "192.168.1.136",
+        "port": 39894,
+        "ip": "192.168.1.136"
+      },
+      "message": "Failed password for root from 192.168.1.136 port 39894 ssh2",
+      "tags": [
+        "system-auth"
+      ],
+      "input": {
+        "type": "log"
+      },
+      "@timestamp": "2026-03-17T10:14:29.000Z",
+      "system": {
+        "auth": {
+          "ssh": {
+            "method": "password",
+            "event": "Failed"
+          }
+        }
+      },
+      "ecs": {
+        "version": "8.11.0"
+      },
+      "related": {
+        "hosts": [
+          "ubuntu"
+        ],
+        "ip": [
+          "192.168.1.136"
+        ],
+        "user": [
+          "root"
+        ]
+      },
+      "data_stream": {
+        "namespace": "default",
+        "type": "logs",
+        "dataset": "system.auth"
+      },
+      "host": {
+        "hostname": "ubuntu",
+        "os": {
+          "kernel": "6.8.0-101-generic",
+          "codename": "jammy",
+          "name": "Ubuntu",
+          "family": "debian",
+          "type": "linux",
+          "version": "22.04.5 LTS (Jammy Jellyfish)",
+          "platform": "ubuntu"
+        },
+        "containerized": false,
+        "ip": [
+          "192.168.1.160",
+          "fe80::e383:d020:bac6:189e",
+          "172.17.0.1"
+        ],
+        "name": "ubuntu",
+        "id": "62b787dc2c7d4f95abe265fd341cc360",
+        "mac": [
+          "00-0C-29-9E-65-64",
+          "A6-00-32-85-D6-F3"
+        ],
+        "architecture": "x86_64"
+      },
+      "event": {
+        "agent_id_status": "verified",
+        "ingested": "2026-03-17T10:14:36Z",
+        "timezone": "+00:00",
+        "kind": "event",
+        "action": "ssh_login",
+        "type": [
+          "info"
+        ],
+        "category": [
+          "authentication"
+        ],
+        "dataset": "system.auth",
+        "outcome": "failure"
+      },
+      "user": {
+        "name": "root"
+      }
+    },
+    {
+      "agent": {
+        "name": "ubuntu",
+        "id": "36967fdb-d176-46bf-abd9-9ba614660113",
+        "type": "filebeat",
+        "ephemeral_id": "8b65e219-076f-4e19-b42e-772c6914d92b",
+        "version": "9.3.1"
+      },
+      "process": {
+        "name": "sshd"
+      },
+      "log": {
+        "file": {
+          "path": "/var/log/auth.log"
+        },
+        "offset": 4671390,
+        "syslog": {
+          "hostname": "ubuntu",
+          "appname": "sshd",
+          "procid": "34917"
+        }
+      },
+      "elastic_agent": {
+        "id": "36967fdb-d176-46bf-abd9-9ba614660113",
+        "version": "9.3.1",
+        "snapshot": false
+      },
+      "source": {
+        "address": "192.168.1.136",
+        "port": 54628,
+        "ip": "192.168.1.136"
+      },
+      "message": "Failed password for root from 192.168.1.136 port 54628 ssh2",
+      "tags": [
+        "system-auth"
+      ],
+      "input": {
+        "type": "log"
+      },
+      "@timestamp": "2026-03-17T10:16:30.000Z",
+      "system": {
+        "auth": {
+          "ssh": {
+            "method": "password",
+            "event": "Failed"
+          }
+        }
+      },
+      "ecs": {
+        "version": "8.11.0"
+      },
+      "related": {
+        "hosts": [
+          "ubuntu"
+        ],
+        "ip": [
+          "192.168.1.136"
+        ],
+        "user": [
+          "root"
+        ]
+      },
+      "data_stream": {
+        "namespace": "default",
+        "type": "logs",
+        "dataset": "system.auth"
+      },
+      "host": {
+        "hostname": "ubuntu",
+        "os": {
+          "kernel": "6.8.0-101-generic",
+          "codename": "jammy",
+          "name": "Ubuntu",
+          "type": "linux",
+          "family": "debian",
+          "version": "22.04.5 LTS (Jammy Jellyfish)",
+          "platform": "ubuntu"
+        },
+        "containerized": false,
+        "ip": [
+          "192.168.1.160",
+          "fe80::e383:d020:bac6:189e",
+          "172.17.0.1"
+        ],
+        "name": "ubuntu",
+        "id": "62b787dc2c7d4f95abe265fd341cc360",
+        "mac": [
+          "00-0C-29-9E-65-64",
+          "A6-00-32-85-D6-F3"
+        ],
+        "architecture": "x86_64"
+      },
+      "event": {
+        "agent_id_status": "verified",
+        "ingested": "2026-03-17T10:16:33Z",
+        "timezone": "+00:00",
+        "kind": "event",
+        "action": "ssh_login",
+        "type": [
+          "info"
+        ],
+        "category": [
+          "authentication"
+        ],
+        "dataset": "system.auth",
+        "outcome": "failure"
+      },
+      "user": {
+        "name": "root"
+      }
+    },
+    {
+      "agent": {
+        "name": "ubuntu",
+        "id": "36967fdb-d176-46bf-abd9-9ba614660113",
+        "type": "filebeat",
+        "ephemeral_id": "8b65e219-076f-4e19-b42e-772c6914d92b",
+        "version": "9.3.1"
+      },
+      "process": {
+        "name": "sshd"
+      },
+      "log": {
+        "file": {
+          "path": "/var/log/auth.log"
+        },
+        "offset": 4708072,
+        "syslog": {
+          "hostname": "ubuntu",
+          "appname": "sshd",
+          "procid": "34999"
+        }
+      },
+      "elastic_agent": {
+        "id": "36967fdb-d176-46bf-abd9-9ba614660113",
+        "version": "9.3.1",
+        "snapshot": false
+      },
+      "source": {
+        "address": "192.168.1.136",
+        "port": 54538,
+        "ip": "192.168.1.136"
+      },
+      "message": "Failed password for root from 192.168.1.136 port 54538 ssh2",
+      "tags": [
+        "system-auth"
+      ],
+      "input": {
+        "type": "log"
+      },
+      "@timestamp": "2026-03-17T10:18:27.000Z",
+      "system": {
+        "auth": {
+          "ssh": {
+            "method": "password",
+            "event": "Failed"
+          }
+        }
+      },
+      "ecs": {
+        "version": "8.11.0"
+      },
+      "related": {
+        "hosts": [
+          "ubuntu"
+        ],
+        "ip": [
+          "192.168.1.136"
+        ],
+        "user": [
+          "root"
+        ]
+      },
+      "data_stream": {
+        "namespace": "default",
+        "type": "logs",
+        "dataset": "system.auth"
+      },
+      "host": {
+        "hostname": "ubuntu",
+        "os": {
+          "kernel": "6.8.0-101-generic",
+          "codename": "jammy",
+          "name": "Ubuntu",
+          "type": "linux",
+          "family": "debian",
+          "version": "22.04.5 LTS (Jammy Jellyfish)",
+          "platform": "ubuntu"
+        },
+        "containerized": false,
+        "ip": [
+          "192.168.1.160",
+          "fe80::e383:d020:bac6:189e",
+          "172.17.0.1"
+        ],
+        "name": "ubuntu",
+        "id": "62b787dc2c7d4f95abe265fd341cc360",
+        "mac": [
+          "00-0C-29-9E-65-64",
+          "A6-00-32-85-D6-F3"
+        ],
+        "architecture": "x86_64"
+      },
+      "event": {
+        "agent_id_status": "verified",
+        "ingested": "2026-03-17T10:18:43Z",
+        "timezone": "+00:00",
+        "kind": "event",
+        "action": "ssh_login",
+        "type": [
+          "info"
+        ],
+        "category": [
+          "authentication"
+        ],
+        "dataset": "system.auth",
+        "outcome": "failure"
+      },
+      "user": {
+        "name": "root"
+      }
+    }
+  ]
+}

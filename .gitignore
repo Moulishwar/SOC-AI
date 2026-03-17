@@ -13,7 +13,6 @@ __pycache__/
 *.py[cod]
 
 # Local storage artifacts (generated at runtime)
-app/storage/
-*.db
-*.db-wal
-*.db-shm
+app/storage/ssh/*.db
+app/storage/ssh/*.db-wal
+app/storage/ssh/*.db-shm
