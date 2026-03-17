@@ -1,2 +1,19 @@
+.env
 to_ignore.txt
+
+# Local notes / docs (not for repo)
+Test.txt
 Docs-to-ignore/
+
+# Local datasets / logs (not for repo)
+Logs_DS/
+
+# Python runtime
+__pycache__/
+*.py[cod]
+
+# Local storage artifacts (generated at runtime)
+app/storage/
+*.db
+*.db-wal
+*.db-shm
