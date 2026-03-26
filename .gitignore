@@ -16,3 +16,6 @@ __pycache__/
 app/storage/ssh/*.db
 app/storage/ssh/*.db-wal
 app/storage/ssh/*.db-shm
+app/storage/sql_inject/*.db
+app/storage/sql_inject/*.db-wal
+app/storage/sql_inject/*.db-shm

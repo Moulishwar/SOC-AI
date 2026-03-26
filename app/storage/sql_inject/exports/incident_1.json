@@ -1,0 +1,389 @@
+{
+  "incident": {
+    "id": 1,
+    "source_ip": "192.168.1.136",
+    "first_seen": "2026-03-22T19:02:04.099000Z",
+    "last_seen": "2026-03-22T19:07:04.137000Z",
+    "total_event_count": 676,
+    "attack_duration_seconds": 300,
+    "attempts_per_minute": 135.2
+  },
+  "alert_count": 2,
+  "alerts": [
+    {
+      "alert_id": "2f88aeee41f087ffa674d364beaf7b88d2beb5b8d2ac3c1409468ceb904777b2",
+      "rule_name": "SQL Injection",
+      "attack_type": "sql_injection",
+      "source_ip": "192.168.1.136",
+      "severity": "high",
+      "derived_severity": "critical",
+      "risk_score": 73,
+      "status": "open",
+      "rule_query": "event.dataset : apache.access and (user_agent.original : *sqlmap* or  url.query: *UNION * SELECT* or  url.query: *SLEEP\\(* or url.query : *CONCAT\\(0x* or url.query : *xp_cmdshell* or url.query : *information_schema*)",
+      "event_count": 338,
+      "threshold": 10,
+      "aggregation_field": "source.ip",
+      "first_seen": "2026-03-22T19:01:30.000Z",
+      "last_seen": "2026-03-22T19:02:04.398Z",
+      "created_at": "2026-03-22T19:02:04.099Z",
+      "reason": "event with source 192.168.1.136 created high alert SQL Injection.",
+      "ip_reputation": null,
+      "geo_location": null
+    },
+    {
+      "alert_id": "f2af165e0fb3f0937f00505557d8c6f24832df1023ed935ec7fa8374e2842508",
+      "rule_name": "SQL Injection",
+      "attack_type": "sql_injection",
+      "source_ip": "192.168.1.136",
+      "severity": "high",
+      "derived_severity": "critical",
+      "risk_score": 73,
+      "status": "open",
+      "rule_query": "event.dataset : apache.access and (user_agent.original : *sqlmap* or  url.query: *UNION * SELECT* or  url.query: *SLEEP\\(* or url.query : *CONCAT\\(0x* or url.query : *xp_cmdshell* or url.query : *information_schema*)",
+      "event_count": 338,
+      "threshold": 10,
+      "aggregation_field": "source.ip",
+      "first_seen": "2026-03-22T19:06:40.000Z",
+      "last_seen": "2026-03-22T19:07:04.359Z",
+      "created_at": "2026-03-22T19:07:04.137Z",
+      "reason": "event with source 192.168.1.136 created high alert SQL Injection.",
+      "ip_reputation": null,
+      "geo_location": null
+    }
+  ],
+  "sample_events": [
+    {
+      "agent": {
+        "name": "ubuntu",
+        "id": "36967fdb-d176-46bf-abd9-9ba614660113",
+        "ephemeral_id": "be516e3d-ff2e-4e6b-afac-9935d4f6df2f",
+        "type": "filebeat",
+        "version": "9.3.1"
+      },
+      "log": {
+        "file": {
+          "path": "/var/log/apache2/access.log"
+        },
+        "offset": 5386
+      },
+      "elastic_agent": {
+        "id": "36967fdb-d176-46bf-abd9-9ba614660113",
+        "version": "9.3.1",
+        "snapshot": false
+      },
+      "source": {
+        "address": "192.168.1.136",
+        "ip": "192.168.1.136"
+      },
+      "url": {
+        "path": "/DVWA/vulnerabilities/sqli/",
+        "original": "/DVWA/vulnerabilities/sqli/?id=1&Submit=Submit",
+        "query": "id=1&Submit=Submit"
+      },
+      "tags": [
+        "apache-access"
+      ],
+      "input": {
+        "type": "log"
+      },
+      "apache": {
+        "access": {
+          "remote_addresses": [
+            "192.168.1.136"
+          ]
+        }
+      },
+      "@timestamp": "2026-03-22T19:01:30.000Z",
+      "ecs": {
+        "version": "8.11.0"
+      },
+      "related": {
+        "ip": [
+          "192.168.1.136"
+        ]
+      },
+      "data_stream": {
+        "namespace": "default",
+        "type": "logs",
+        "dataset": "apache.access"
+      },
+      "host": {
+        "hostname": "ubuntu",
+        "os": {
+          "kernel": "6.8.0-106-generic",
+          "codename": "jammy",
+          "name": "Ubuntu",
+          "type": "linux",
+          "family": "debian",
+          "version": "22.04.5 LTS (Jammy Jellyfish)",
+          "platform": "ubuntu"
+        },
+        "ip": [
+          "192.168.1.160",
+          "fe80::e383:d020:bac6:189e",
+          "172.17.0.1"
+        ],
+        "containerized": false,
+        "name": "ubuntu",
+        "id": "62b787dc2c7d4f95abe265fd341cc360",
+        "mac": [
+          "00-0C-29-9E-65-64",
+          "1E-A2-9E-A7-C9-45"
+        ],
+        "architecture": "x86_64"
+      },
+      "http": {
+        "request": {
+          "method": "GET"
+        },
+        "response": {
+          "status_code": 302,
+          "body": {
+            "bytes": 635
+          }
+        },
+        "version": "1.1"
+      },
+      "event": {
+        "agent_id_status": "verified",
+        "ingested": "2026-03-22T19:01:35Z",
+        "kind": "event",
+        "created": "2026-03-22T19:01:32.473Z",
+        "category": [
+          "web"
+        ],
+        "dataset": "apache.access",
+        "outcome": "success"
+      },
+      "user_agent": {
+        "original": "sqlmap/1.10.2.18#dev (https://sqlmap.org)",
+        "name": "Other",
+        "device": {
+          "name": "Other"
+        }
+      }
+    },
+    {
+      "agent": {
+        "name": "ubuntu",
+        "id": "36967fdb-d176-46bf-abd9-9ba614660113",
+        "type": "filebeat",
+        "ephemeral_id": "be516e3d-ff2e-4e6b-afac-9935d4f6df2f",
+        "version": "9.3.1"
+      },
+      "log": {
+        "file": {
+          "path": "/var/log/apache2/access.log"
+        },
+        "offset": 80239
+      },
+      "elastic_agent": {
+        "id": "36967fdb-d176-46bf-abd9-9ba614660113",
+        "version": "9.3.1",
+        "snapshot": false
+      },
+      "source": {
+        "address": "192.168.1.136",
+        "ip": "192.168.1.136"
+      },
+      "url": {
+        "path": "/DVWA/vulnerabilities/sqli/",
+        "original": "/DVWA/vulnerabilities/sqli/?id=1&Submit=Submit",
+        "query": "id=1&Submit=Submit"
+      },
+      "tags": [
+        "apache-access"
+      ],
+      "input": {
+        "type": "log"
+      },
+      "apache": {
+        "access": {
+          "remote_addresses": [
+            "192.168.1.136"
+          ]
+        }
+      },
+      "@timestamp": "2026-03-22T19:06:40.000Z",
+      "ecs": {
+        "version": "8.11.0"
+      },
+      "related": {
+        "ip": [
+          "192.168.1.136"
+        ]
+      },
+      "data_stream": {
+        "namespace": "default",
+        "type": "logs",
+        "dataset": "apache.access"
+      },
+      "host": {
+        "hostname": "ubuntu",
+        "os": {
+          "kernel": "6.8.0-106-generic",
+          "codename": "jammy",
+          "name": "Ubuntu",
+          "family": "debian",
+          "type": "linux",
+          "version": "22.04.5 LTS (Jammy Jellyfish)",
+          "platform": "ubuntu"
+        },
+        "containerized": false,
+        "ip": [
+          "192.168.1.160",
+          "fe80::e383:d020:bac6:189e",
+          "172.17.0.1"
+        ],
+        "name": "ubuntu",
+        "id": "62b787dc2c7d4f95abe265fd341cc360",
+        "mac": [
+          "00-0C-29-9E-65-64",
+          "1E-A2-9E-A7-C9-45"
+        ],
+        "architecture": "x86_64"
+      },
+      "http": {
+        "request": {
+          "method": "GET"
+        },
+        "response": {
+          "status_code": 302,
+          "body": {
+            "bytes": 635
+          }
+        },
+        "version": "1.1"
+      },
+      "event": {
+        "agent_id_status": "verified",
+        "ingested": "2026-03-22T19:06:56Z",
+        "kind": "event",
+        "created": "2026-03-22T19:06:45.619Z",
+        "category": [
+          "web"
+        ],
+        "dataset": "apache.access",
+        "outcome": "success"
+      },
+      "user_agent": {
+        "original": "sqlmap/1.10.2.18#dev (https://sqlmap.org)",
+        "name": "Other",
+        "device": {
+          "name": "Other"
+        }
+      }
+    },
+    {
+      "agent": {
+        "name": "ubuntu",
+        "id": "36967fdb-d176-46bf-abd9-9ba614660113",
+        "type": "filebeat",
+        "ephemeral_id": "be516e3d-ff2e-4e6b-afac-9935d4f6df2f",
+        "version": "9.3.1"
+      },
+      "log": {
+        "file": {
+          "path": "/var/log/apache2/access.log"
+        },
+        "offset": 141686
+      },
+      "elastic_agent": {
+        "id": "36967fdb-d176-46bf-abd9-9ba614660113",
+        "version": "9.3.1",
+        "snapshot": false
+      },
+      "source": {
+        "address": "192.168.1.136",
+        "ip": "192.168.1.136"
+      },
+      "url": {
+        "path": "/DVWA/vulnerabilities/sqli/",
+        "original": "/DVWA/vulnerabilities/sqli/?id=1&Submit=Submit%20AND%20%28SELECT%207219%20FROM%20%28SELECT%28SLEEP%285%29%29%29WQCZ%29",
+        "query": "id=1&Submit=Submit AND (SELECT 7219 FROM (SELECT(SLEEP(5)))WQCZ)"
+      },
+      "tags": [
+        "apache-access"
+      ],
+      "input": {
+        "type": "log"
+      },
+      "apache": {
+        "access": {
+          "remote_addresses": [
+            "192.168.1.136"
+          ]
+        }
+      },
+      "@timestamp": "2026-03-22T19:06:49.000Z",
+      "ecs": {
+        "version": "8.11.0"
+      },
+      "related": {
+        "ip": [
+          "192.168.1.136"
+        ]
+      },
+      "data_stream": {
+        "namespace": "default",
+        "type": "logs",
+        "dataset": "apache.access"
+      },
+      "host": {
+        "hostname": "ubuntu",
+        "os": {
+          "kernel": "6.8.0-106-generic",
+          "codename": "jammy",
+          "name": "Ubuntu",
+          "type": "linux",
+          "family": "debian",
+          "version": "22.04.5 LTS (Jammy Jellyfish)",
+          "platform": "ubuntu"
+        },
+        "containerized": false,
+        "ip": [
+          "192.168.1.160",
+          "fe80::e383:d020:bac6:189e",
+          "172.17.0.1"
+        ],
+        "name": "ubuntu",
+        "id": "62b787dc2c7d4f95abe265fd341cc360",
+        "mac": [
+          "00-0C-29-9E-65-64",
+          "1E-A2-9E-A7-C9-45"
+        ],
+        "architecture": "x86_64"
+      },
+      "http": {
+        "request": {
+          "method": "GET"
+        },
+        "response": {
+          "status_code": 302,
+          "body": {
+            "bytes": 306
+          }
+        },
+        "version": "1.1"
+      },
+      "event": {
+        "agent_id_status": "verified",
+        "ingested": "2026-03-22T19:06:56Z",
+        "kind": "event",
+        "created": "2026-03-22T19:06:49.687Z",
+        "category": [
+          "web"
+        ],
+        "dataset": "apache.access",
+        "outcome": "success"
+      },
+      "user_agent": {
+        "original": "sqlmap/1.10.2.18#dev (https://sqlmap.org)",
+        "name": "Other",
+        "device": {
+          "name": "Other"
+        }
+      }
+    }
+  ]
+}
