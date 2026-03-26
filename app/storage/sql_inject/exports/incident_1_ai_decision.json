@@ -1,0 +1,17 @@
+{
+  "classification": "Web Attack",
+  "confidence": 0.95,
+  "severity": "high",
+  "risk_score": 80,
+  "recommended_playbook": "web_attack_response",
+  "false_positive_likelihood": 0.05,
+  "recommended_actions": [
+    "block_ip",
+    "send_alert",
+    "create_case"
+  ],
+  "explanation": "Multiple SQL injection alerts from source IP 192.168.1.136 using sqlmap, with high event counts and patterns matching UNION SELECT and SLEEP functions, indicating an active web attack.",
+  "model_version": "nvidia/nemotron-3-super-120b-a12b:free",
+  "prompt_version": "1.0.0",
+  "latency_seconds": 9.179906
+}
