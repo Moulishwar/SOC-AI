@@ -7,10 +7,12 @@ Supports SSH and SQL Injection collectors.
 import argparse
 import json
 import time
+from pathlib import Path
 
 from common import get_es_client, POLL_INTERVAL_SEC, TIME_WINDOW
 import ssh
 import sql_inject
+from app.ai.decision_engine import DecisionEngine
 
 
 def _build_cli() -> argparse.ArgumentParser:
@@ -37,12 +39,32 @@ def _build_cli() -> argparse.ArgumentParser:
     )
     p.add_argument("--include-raw", action="store_true", help="Include raw JSON in incident export")
     p.add_argument(
+        "--ai-decision",
+        action="store_true",
+        help="When exporting incidents, also run LLM triage and save decision JSON next to export.",
+    )
+    p.add_argument(
         "--del",
         dest="delete_days",
         type=int,
         help="Delete alerts older than N days. Requires --ssh or --sql-inject.",
     )
     return p
+
+
+def _run_ai_decision_on_export(export_path: Path) -> Path:
+    """Load exported incident JSON and write LLM decision beside it."""
+    bundle = json.loads(export_path.read_text(encoding="utf-8"))
+    incident = bundle.get("incident", {})
+    enrichment = {
+        "alert_count": bundle.get("alert_count"),
+        "alerts": bundle.get("alerts", []),
+        "sample_events": bundle.get("sample_events", []),
+    }
+    decision = DecisionEngine().analyze(incident=incident, enrichment=enrichment)
+    out_path = export_path.with_name(f"{export_path.stem}_ai_decision.json")
+    out_path.write_text(json.dumps(decision, indent=2), encoding="utf-8")
+    return out_path
 
 
 def _get_collectors(args) -> tuple:
@@ -119,10 +141,16 @@ def main():
             for inc in incidents:
                 out = mod.export_incident(int(inc["id"]), include_raw=args.include_raw)
                 print(f"Exported incident {inc['id']} to: {out}")
+                if args.ai_decision:
+                    decision_out = _run_ai_decision_on_export(out)
+                    print(f"AI decision for incident {inc['id']} saved to: {decision_out}")
         else:
             incident_id = int(val)
             out = mod.export_incident(incident_id, include_raw=args.include_raw)
             print(f"Exported incident {incident_id} to: {out}")
+            if args.ai_decision:
+                decision_out = _run_ai_decision_on_export(out)
+                print(f"AI decision for incident {incident_id} saved to: {decision_out}")
         return
 
     # --- Poll (once or loop) ---
