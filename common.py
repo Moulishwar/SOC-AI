@@ -6,7 +6,7 @@ import json
 import sqlite3
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
-from typing import Callable
+from typing import Callable, Literal
 
 from elasticsearch import Elasticsearch
 
@@ -244,6 +244,9 @@ def insert_alert(
 def normalize_threshold_alert(
     raw: dict,
     classify_fn: Callable[[int | None, int | None], str],
+    *,
+    rule_kind: Literal["threshold", "eql", "query", "unknown"] = "threshold",
+    collector_id: str | None = None,
 ) -> dict:
     """
     Normalize a threshold-based Kibana alert to a minimal schema.
@@ -267,7 +270,7 @@ def normalize_threshold_alert(
             "low"
         )
 
-    return {
+    out = {
         "alert_id": _get(raw, "kibana.alert.uuid", default=""),
         "attack_type": classify_fn(count, threshold_value),
         "source_ip": _get(raw, "source.ip") or (raw.get("source") or {}).get("ip"),
@@ -286,4 +289,8 @@ def normalize_threshold_alert(
         "reason": _get(raw, "kibana.alert.reason"),
         "ip_reputation": None,
         "geo_location": None,
+        "rule_kind": rule_kind,
     }
+    if collector_id is not None:
+        out["collector_id"] = collector_id
+    return out
