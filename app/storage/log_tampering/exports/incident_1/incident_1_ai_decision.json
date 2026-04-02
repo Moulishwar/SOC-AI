@@ -1,0 +1,16 @@
+{
+  "classification": "Suspicious Activity",
+  "confidence": 0.95,
+  "severity": "medium",
+  "risk_score": 50,
+  "recommended_playbook": "isolate_host_and_notify",
+  "false_positive_likelihood": 0.05,
+  "recommended_actions": [
+    "isolate_host",
+    "send_alert"
+  ],
+  "explanation": "User kali used sudo to stop the elastic-agent service, an attempt to disable logging and monitoring on host ubuntu. This indicates suspicious activity aimed at impairing defenses.",
+  "model_version": "nvidia/nemotron-3-super-120b-a12b:free",
+  "prompt_version": "1.0.0",
+  "latency_seconds": 89.816603
+}

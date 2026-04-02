@@ -43,6 +43,6 @@ def list_recent_alerts(limit: int = 20) -> list[dict]:
 def export_incident(incident_id: int, include_raw: bool = False) -> Path:
     """
     Export one incident into a compact JSON bundle for downstream LLM usage.
-    Writes to app/storage/sql_inject/exports/incident_<id>.json and returns the path.
+    Writes to app/storage/sql_inject/exports/incident_<id>/incident_<id>.json and returns the path.
     """
     return get("sql_inject").export_incident(incident_id, include_raw)

@@ -28,6 +28,12 @@ def _write(path: Path, data: dict[str, Any]) -> None:
     path.write_text(json.dumps(data, indent=2), encoding="utf-8")
 
 
+def read_blocklist(path: Path | None = None) -> dict[str, Any]:
+    """Return the blocklist document (``blocked_ips``, ``updated_at``)."""
+    p = path if path is not None else BLOCKLIST_PATH
+    return _read(p)
+
+
 def add_ip_to_blocklist(ip: str, *, path: Path | None = None) -> bool:
     """
     Idempotently add ``ip`` to ``blocked_ips``. Returns True if a new IP was added.
@@ -44,4 +50,28 @@ def add_ip_to_blocklist(ip: str, *, path: Path | None = None) -> bool:
     data["blocked_ips"] = ips
     data["updated_at"] = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
     _write(p, data)
+    from app.remediation.remote_sync import push_blocklist_to_remote
+
+    push_blocklist_to_remote(p)
+    return True
+
+
+def remove_ip_from_blocklist(ip: str, *, path: Path | None = None) -> bool:
+    """
+    Remove ``ip`` from ``blocked_ips`` if present. Returns True if an IP was removed.
+    """
+    if not ip or not str(ip).strip():
+        return False
+    ip = str(ip).strip()
+    p = path if path is not None else BLOCKLIST_PATH
+    data = _read(p)
+    ips: list[str] = list(data.get("blocked_ips") or [])
+    if ip not in ips:
+        return False
+    data["blocked_ips"] = [x for x in ips if x != ip]
+    data["updated_at"] = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+    _write(p, data)
+    from app.remediation.remote_sync import push_blocklist_to_remote
+
+    push_blocklist_to_remote(p)
     return True

@@ -1,0 +1,19 @@
+[Unit]
+Description=SOC-AI blocklist sync API (nftables)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Copy app.py, nft_apply.py, bootstrap.nft to e.g. /opt/soc-ai-blocklist/
+WorkingDirectory=/opt/soc-ai-blocklist
+EnvironmentFile=-/etc/default/blocklist-sync
+# Adjust --host/--port if needed (match firewall / SSH tunnel)
+ExecStart=/opt/soc-ai-blocklist/venv/bin/uvicorn app:app --host 0.0.0.0 --port 8443
+Restart=on-failure
+RestartSec=5
+# nft requires elevated privileges
+User=root
+
+[Install]
+WantedBy=multi-user.target

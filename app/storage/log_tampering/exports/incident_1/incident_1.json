@@ -1,0 +1,554 @@
+{
+  "incident": {
+    "id": 1,
+    "source_ip": "192.168.1.193",
+    "first_seen": "2026-03-30T16:47:58.762000Z",
+    "last_seen": "2026-03-30T16:47:58.762000Z",
+    "total_event_count": 0,
+    "attack_duration_seconds": 0,
+    "attempts_per_minute": null
+  },
+  "alert_count": 1,
+  "alerts": [
+    {
+      "alert_id": "cc5334acca97addb90ae2ad13d02544ed704054af46d578db964ab42e0bfa107",
+      "rule_name": "Log tampering",
+      "attack_type": "log_tampering:elastic-agent",
+      "source_ip": "192.168.1.193",
+      "severity": "low",
+      "derived_severity": "low",
+      "risk_score": 21,
+      "status": "open",
+      "rule_query": "event.category: \"process\" AND event.action: \"executed\" AND process.args: \"systemctl\" AND process.args: (\"stop\" OR \"disable\" OR \"mask\" OR \"kill\") AND process.args: (\"rsyslog\" OR \"elastic-agent\" OR \"auditd\" OR \"auditbeat\")",
+      "event_count": null,
+      "threshold": null,
+      "aggregation_field": null,
+      "first_seen": "2026-03-30T16:47:40.329Z",
+      "last_seen": "2026-03-30T16:47:59.091Z",
+      "created_at": "2026-03-30T16:47:58.762Z",
+      "reason": "process event with process sudo, parent process bash, by kali on ubuntu created low alert Log tampering.",
+      "ip_reputation": null,
+      "geo_location": null
+    }
+  ],
+  "sample_events": [
+    {
+      "agent": {
+        "name": "ubuntu",
+        "id": "ee622eeb-4de7-4423-8b49-a886c0e8cd43",
+        "type": "auditbeat",
+        "ephemeral_id": "b35d9d67-9e86-41b2-80c5-e7af551346f8",
+        "version": "9.3.2"
+      },
+      "process": {
+        "parent": {
+          "args": [
+            "bash"
+          ],
+          "name": "bash",
+          "start": "2026-03-30T14:48:45.340Z",
+          "interactive": true,
+          "pid": 5743,
+          "working_directory": "/etc/systemd/system",
+          "entity_id": "NDAyNjUzMTgzNl9fOTQyMjNiNjgtM2E3Yi00YjA1LWI2M2YtYjBhMmRiODhkYTA0X181NzQzX18xNzc0ODgyMTI1",
+          "user": {
+            "name": "kali",
+            "id": "1000"
+          },
+          "executable": "/usr/bin/bash",
+          "group": {
+            "name": "kali",
+            "id": "1000"
+          }
+        },
+        "vpid": 0,
+        "group_leader": {
+          "args": [
+            "sudo",
+            "systemctl",
+            "stop",
+            "elastic-agent"
+          ],
+          "start": "2026-03-30T16:42:44.690Z",
+          "interactive": true,
+          "name": "sudo",
+          "working_directory": "/etc/systemd/system",
+          "pid": 6837,
+          "entity_id": "NDAyNjUzMTgzNl9fOTQyMjNiNjgtM2E3Yi00YjA1LWI2M2YtYjBhMmRiODhkYTA0X182ODM3X18xNzc0ODg4OTY0",
+          "user": {
+            "name": "root",
+            "id": "0"
+          },
+          "same_as_process": true,
+          "executable": "/usr/bin/sudo",
+          "group": {
+            "name": "kali",
+            "id": "1000"
+          }
+        },
+        "interactive": true,
+        "start": "2026-03-30T16:42:44.690Z",
+        "pid": 6837,
+        "working_directory": "/etc/systemd/system",
+        "title": "sudo systemctl stop elastic-agent",
+        "entity_id": "NDAyNjUzMTgzNl9fOTQyMjNiNjgtM2E3Yi00YjA1LWI2M2YtYjBhMmRiODhkYTA0X182ODM3X18xNzc0ODg4OTY0",
+        "executable": "/usr/bin/sudo",
+        "args": [
+          "sudo",
+          "systemctl",
+          "stop",
+          "elastic-agent"
+        ],
+        "session_leader": {
+          "args": [
+            "bash"
+          ],
+          "start": "2026-03-30T14:48:45.340Z",
+          "name": "bash",
+          "interactive": true,
+          "pid": 5743,
+          "working_directory": "/etc/systemd/system",
+          "entity_id": "NDAyNjUzMTgzNl9fOTQyMjNiNjgtM2E3Yi00YjA1LWI2M2YtYjBhMmRiODhkYTA0X181NzQzX18xNzc0ODgyMTI1",
+          "same_as_process": false,
+          "user": {
+            "name": "kali",
+            "id": "1000"
+          },
+          "executable": "/usr/bin/bash",
+          "group": {
+            "name": "kali",
+            "id": "1000"
+          }
+        },
+        "entry_leader": {
+          "interactive": false,
+          "start": "2026-03-30T12:56:14.100Z",
+          "working_directory": "/",
+          "pid": 1,
+          "entry_meta": {
+            "type": "init"
+          },
+          "entity_id": "NDAyNjUzMTgzNl9fOTQyMjNiNjgtM2E3Yi00YjA1LWI2M2YtYjBhMmRiODhkYTA0X18xX18xNzc0ODc1Mzc0",
+          "user": {
+            "name": "root",
+            "id": "0"
+          },
+          "same_as_process": false,
+          "group": {
+            "name": "root",
+            "id": "0"
+          }
+        },
+        "name": "sudo",
+        "exit_code": 0,
+        "user": {
+          "name": "root",
+          "id": "0"
+        },
+        "group": {
+          "name": "kali",
+          "id": "1000"
+        }
+      },
+      "elastic_agent": {
+        "id": "ee622eeb-4de7-4423-8b49-a886c0e8cd43",
+        "version": "9.3.2",
+        "snapshot": false
+      },
+      "auditd": {
+        "result": "success",
+        "summary": {
+          "actor": {
+            "secondary": "kali",
+            "primary": "kali"
+          },
+          "how": "/usr/bin/sudo",
+          "object": {
+            "type": "file",
+            "primary": "/usr/bin/sudo"
+          }
+        },
+        "data": {
+          "a1": "64acd54c62d0",
+          "argc": 4,
+          "syscall": "execve",
+          "exit": "0",
+          "a2": "64acd540b050",
+          "a3": "8",
+          "tty": "pts2",
+          "arch": "x86_64",
+          "a0": "64acd5411550"
+        },
+        "session": "7",
+        "paths": [
+          {
+            "item": "0",
+            "nametype": "NORMAL",
+            "ogid": "0",
+            "cap_fi": "0",
+            "cap_fp": "0",
+            "cap_frootid": "0",
+            "inode": "795006",
+            "mode": "0104755",
+            "cap_fver": "0",
+            "dev": "08:03",
+            "ouid": "0",
+            "rdev": "00:00",
+            "cap_fe": "0",
+            "name": "/usr/bin/sudo"
+          },
+          {
+            "item": "1",
+            "nametype": "NORMAL",
+            "ogid": "0",
+            "cap_fi": "0",
+            "cap_fp": "0",
+            "cap_frootid": "0",
+            "mode": "0100755",
+            "inode": "792192",
+            "cap_fver": "0",
+            "dev": "08:03",
+            "ouid": "0",
+            "rdev": "00:00",
+            "cap_fe": "0",
+            "name": "/lib64/ld-linux-x86-64.so.2"
+          }
+        ],
+        "message_type": "syscall",
+        "user": {
+          "saved": {
+            "name": "root",
+            "id": "0",
+            "group": {
+              "name": "kali",
+              "id": "1000"
+            }
+          },
+          "audit": {
+            "name": "kali",
+            "id": "1000"
+          },
+          "selinux": {
+            "user": "unconfined"
+          },
+          "filesystem": {
+            "name": "root",
+            "id": "0",
+            "group": {
+              "name": "kali",
+              "id": "1000"
+            }
+          }
+        }
+      },
+      "tags": [
+        "exec",
+        "auditd_manager-auditd"
+      ],
+      "@timestamp": "2026-03-30T16:47:40.329Z",
+      "file": {
+        "inode": "795006",
+        "mode": "4755",
+        "owner": "root",
+        "path": "/usr/bin/sudo",
+        "uid": "0",
+        "gid": "0",
+        "device": "00:00",
+        "group": "root"
+      },
+      "ecs": {
+        "version": "8.11.0"
+      },
+      "data_stream": {
+        "namespace": "default",
+        "type": "logs",
+        "dataset": "auditd_manager.auditd"
+      },
+      "service": {
+        "type": "auditd"
+      },
+      "host": {
+        "hostname": "ubuntu",
+        "os": {
+          "kernel": "6.8.0-106-generic",
+          "codename": "jammy",
+          "name": "Ubuntu",
+          "family": "debian",
+          "type": "linux",
+          "version": "22.04.5 LTS (Jammy Jellyfish)",
+          "platform": "ubuntu"
+        },
+        "containerized": false,
+        "ip": [
+          "192.168.1.193",
+          "fe80::e383:d020:bac6:189e",
+          "172.17.0.1"
+        ],
+        "name": "ubuntu",
+        "id": "62b787dc2c7d4f95abe265fd341cc360",
+        "mac": [
+          "00-0C-29-9E-65-64",
+          "4A-64-4E-DC-AB-D2"
+        ],
+        "architecture": "x86_64"
+      },
+      "event": {
+        "agent_id_status": "verified",
+        "sequence": 5133,
+        "ingested": "2026-03-30T16:47:43Z",
+        "kind": "event",
+        "module": "auditd",
+        "action": "executed",
+        "category": [
+          "process"
+        ],
+        "type": [
+          "start"
+        ],
+        "dataset": "auditd_manager.auditd",
+        "outcome": "success"
+      },
+      "user": {
+        "effective": {
+          "name": "root",
+          "id": "0",
+          "group": {
+            "name": "kali",
+            "id": "1000"
+          }
+        },
+        "name": "kali",
+        "id": "1000",
+        "group": {
+          "name": "kali",
+          "id": "1000"
+        }
+      }
+    },
+    null,
+    {
+      "process": {
+        "parent": {
+          "args": [
+            "bash"
+          ],
+          "name": "bash",
+          "interactive": true,
+          "start": "2026-03-30T14:48:45.340Z",
+          "working_directory": "/etc/systemd/system",
+          "pid": 5743,
+          "entity_id": "NDAyNjUzMTgzNl9fOTQyMjNiNjgtM2E3Yi00YjA1LWI2M2YtYjBhMmRiODhkYTA0X181NzQzX18xNzc0ODgyMTI1",
+          "user": {
+            "name": "kali",
+            "id": "1000"
+          },
+          "executable": "/usr/bin/bash",
+          "group": {
+            "name": "kali",
+            "id": "1000"
+          }
+        },
+        "group_leader": {
+          "args": [
+            "sudo",
+            "systemctl",
+            "stop",
+            "elastic-agent"
+          ],
+          "start": "2026-03-30T16:42:44.690Z",
+          "interactive": true,
+          "name": "sudo",
+          "working_directory": "/etc/systemd/system",
+          "pid": 6837,
+          "entity_id": "NDAyNjUzMTgzNl9fOTQyMjNiNjgtM2E3Yi00YjA1LWI2M2YtYjBhMmRiODhkYTA0X182ODM3X18xNzc0ODg4OTY0",
+          "same_as_process": true,
+          "user": {
+            "name": "root",
+            "id": "0"
+          },
+          "executable": "/usr/bin/sudo",
+          "group": {
+            "name": "kali",
+            "id": "1000"
+          }
+        },
+        "vpid": 0,
+        "start": "2026-03-30T16:42:44.690Z",
+        "interactive": true,
+        "pid": 6837,
+        "working_directory": "/etc/systemd/system",
+        "entity_id": "NDAyNjUzMTgzNl9fOTQyMjNiNjgtM2E3Yi00YjA1LWI2M2YtYjBhMmRiODhkYTA0X182ODM3X18xNzc0ODg4OTY0",
+        "executable": "/usr/bin/sudo",
+        "args": [
+          "sudo",
+          "systemctl",
+          "stop",
+          "elastic-agent"
+        ],
+        "session_leader": {
+          "args": [
+            "bash"
+          ],
+          "interactive": true,
+          "start": "2026-03-30T14:48:45.340Z",
+          "name": "bash",
+          "pid": 5743,
+          "working_directory": "/etc/systemd/system",
+          "entity_id": "NDAyNjUzMTgzNl9fOTQyMjNiNjgtM2E3Yi00YjA1LWI2M2YtYjBhMmRiODhkYTA0X181NzQzX18xNzc0ODgyMTI1",
+          "same_as_process": false,
+          "user": {
+            "name": "kali",
+            "id": "1000"
+          },
+          "executable": "/usr/bin/bash",
+          "group": {
+            "name": "kali",
+            "id": "1000"
+          }
+        },
+        "entry_leader": {
+          "start": "2026-03-30T12:56:14.100Z",
+          "interactive": false,
+          "working_directory": "/",
+          "entry_meta": {
+            "type": "init"
+          },
+          "pid": 1,
+          "entity_id": "NDAyNjUzMTgzNl9fOTQyMjNiNjgtM2E3Yi00YjA1LWI2M2YtYjBhMmRiODhkYTA0X18xX18xNzc0ODc1Mzc0",
+          "user": {
+            "name": "root",
+            "id": "0"
+          },
+          "same_as_process": false,
+          "group": {
+            "name": "root",
+            "id": "0"
+          }
+        },
+        "name": "sudo",
+        "exit_code": 0,
+        "user": {
+          "name": "root",
+          "id": "0"
+        },
+        "group": {
+          "name": "kali",
+          "id": "1000"
+        }
+      },
+      "agent": {
+        "name": "ubuntu",
+        "id": "ee622eeb-4de7-4423-8b49-a886c0e8cd43",
+        "ephemeral_id": "b35d9d67-9e86-41b2-80c5-e7af551346f8",
+        "type": "auditbeat",
+        "version": "9.3.2"
+      },
+      "elastic_agent": {
+        "id": "ee622eeb-4de7-4423-8b49-a886c0e8cd43",
+        "version": "9.3.2",
+        "snapshot": false
+      },
+      "auditd": {
+        "result": "success",
+        "summary": {
+          "actor": {
+            "secondary": "root",
+            "primary": "kali"
+          },
+          "how": "/usr/bin/sudo",
+          "object": {
+            "type": "user-session",
+            "primary": "/dev/pts/2"
+          }
+        },
+        "data": {
+          "op": "PAM:session_open",
+          "terminal": "/dev/pts/2",
+          "grantors": "pam_limits,pam_env,pam_env,pam_permit,pam_umask,pam_unix",
+          "acct": "root"
+        },
+        "session": "7",
+        "message_type": "user_start",
+        "user": {
+          "audit": {
+            "name": "kali",
+            "id": "1000"
+          },
+          "selinux": {
+            "user": "unconfined"
+          }
+        }
+      },
+      "tags": [
+        "auditd_manager-auditd"
+      ],
+      "@timestamp": "2026-03-30T16:47:42.833Z",
+      "ecs": {
+        "version": "8.11.0"
+      },
+      "related": {
+        "user": [
+          "kali",
+          "root"
+        ]
+      },
+      "service": {
+        "type": "auditd"
+      },
+      "data_stream": {
+        "namespace": "default",
+        "type": "logs",
+        "dataset": "auditd_manager.auditd"
+      },
+      "host": {
+        "hostname": "ubuntu",
+        "os": {
+          "kernel": "6.8.0-106-generic",
+          "codename": "jammy",
+          "name": "Ubuntu",
+          "family": "debian",
+          "type": "linux",
+          "version": "22.04.5 LTS (Jammy Jellyfish)",
+          "platform": "ubuntu"
+        },
+        "containerized": false,
+        "ip": [
+          "192.168.1.193",
+          "fe80::e383:d020:bac6:189e",
+          "172.17.0.1"
+        ],
+        "name": "ubuntu",
+        "id": "62b787dc2c7d4f95abe265fd341cc360",
+        "mac": [
+          "00-0C-29-9E-65-64",
+          "4A-64-4E-DC-AB-D2"
+        ],
+        "architecture": "x86_64"
+      },
+      "event": {
+        "agent_id_status": "verified",
+        "sequence": 5138,
+        "ingested": "2026-03-30T16:47:43Z",
+        "kind": "event",
+        "module": "auditd",
+        "action": "started-session",
+        "type": [
+          "start"
+        ],
+        "category": [
+          "session"
+        ],
+        "dataset": "auditd_manager.auditd",
+        "outcome": "success"
+      },
+      "user": {
+        "effective": {
+          "name": "root",
+          "id": "0"
+        },
+        "name": "kali",
+        "id": "1000"
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "classification": "SSH Brute Force",
+  "confidence": 0.96,
+  "severity": "medium",
+  "risk_score": 68,
+  "recommended_playbook": "block_ip_and_notify",
+  "false_positive_likelihood": 0.04,
+  "recommended_actions": [
+    "block_ip",
+    "send_alert",
+    "create_case"
+  ],
+  "explanation": "Multiple SSH failed login attempts from internal IP 192.168.1.136 with high frequency (~100/min) indicating brute force; no success observed but risk of credential compromise.",
+  "model_version": "nvidia/nemotron-3-super-120b-a12b:free",
+  "prompt_version": "1.0.0",
+  "latency_seconds": 29.134831
+}

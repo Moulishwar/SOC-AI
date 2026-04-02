@@ -1,4 +1,7 @@
 {
-  "blocked_ips": [],
-  "updated_at": null
+  "blocked_ips": [
+    "192.168.0.16",
+    "192.168.0.16"
+  ],
+  "updated_at": "2026-03-29T22:05:29.834999Z"
 }

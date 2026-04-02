@@ -12,6 +12,8 @@ from elasticsearch import Elasticsearch
 
 from common import TIME_WINDOW, get_db, get_es_client, normalize_threshold_alert, _iso_utc
 from app.collectors.export_bundle import write_incident_export
+from app.collectors.log_tampering import LOG_TAMPERING_RULE_NAMES, normalize_log_tampering_alert
+from app.remediation.remote_remediate import after_log_tampering_insert
 from app.collectors.query import ThresholdTermsQuery
 from app.collectors.runner import run_threshold_poll_once
 
@@ -27,15 +29,19 @@ class ThresholdCollector:
         db_filename: str,
         export_dir: Path,
         rule_names: tuple[str, ...],
-        classify_fn: Callable[[int | None, int | None], str],
+        classify_fn: Callable[[int | None, int | None], str] | None,
         fetch_sample_event: Callable[..., dict | None],
+        custom_normalize_fn: Callable[[dict], dict] | None = None,
+        after_insert: Callable[[dict, dict], None] | None = None,
     ) -> None:
         self._collector_id = collector_id
         self._storage_dir = storage_dir
         self._db_filename = db_filename
         self._export_dir = export_dir
         self._classify_fn = classify_fn
+        self._custom_normalize_fn = custom_normalize_fn
         self._fetch_sample_event = fetch_sample_event
+        self._after_insert = after_insert
         self._threshold_query = ThresholdTermsQuery(rule_names)
 
     @property
@@ -43,6 +49,9 @@ class ThresholdCollector:
         return self._collector_id
 
     def _normalize(self, raw: dict) -> dict:
+        if self._custom_normalize_fn is not None:
+            return self._custom_normalize_fn(raw)
+        assert self._classify_fn is not None
         return normalize_threshold_alert(
             raw,
             self._classify_fn,
@@ -60,6 +69,7 @@ class ThresholdCollector:
             threshold_query=self._threshold_query,
             normalize_fn=self._normalize,
             connection_cm=self._get_db,
+            after_insert=self._after_insert,
         )
 
     def delete_older_than(self, days: int) -> None:
@@ -123,7 +133,8 @@ class ThresholdCollector:
         )
 
     def export_incident(self, incident_id: int, include_raw: bool = False) -> Path:
-        out_path = self._export_dir / f"incident_{incident_id}.json"
+        stem = f"incident_{incident_id}"
+        out_path = self._export_dir / stem / f"{stem}.json"
         with self._get_db() as conn:
             return write_incident_export(
                 conn=conn,
@@ -203,6 +214,48 @@ def _fetch_sql_inject_sample_event(
     return hits[0].get("_source") or None
 
 
+def _fetch_log_tampering_sample_event(
+    source_ip: str,
+    start_ts: str | None,
+    end_ts: str | None,
+    *,
+    sort_order: str = "desc",
+    prefer_ts: str | None = None,
+) -> dict | None:
+    """
+    Fetch one underlying auditd process event for the affected host (source_ip is IPv4 or hostname).
+    """
+    if not source_ip or source_ip == "unknown-host" or not start_ts or not end_ts:
+        return None
+    es = get_es_client()
+    time_filter = {"range": {"@timestamp": {"gte": start_ts, "lte": end_ts}}}
+    if prefer_ts:
+        time_filter = {"range": {"@timestamp": {"gte": prefer_ts, "lte": end_ts}}}
+    host_filters: list[dict] = [
+        {"term": {"host.ip": source_ip}},
+        {"term": {"host.hostname": source_ip}},
+    ]
+    q = {
+        "query": {
+            "bool": {
+                "filter": [
+                    time_filter,
+                    {"term": {"event.module": "auditd"}},
+                ],
+                "should": host_filters,
+                "minimum_should_match": 1,
+            }
+        },
+        "sort": [{"@timestamp": sort_order}],
+        "size": 1,
+    }
+    resp = es.search(index="logs-*", body=q)
+    hits = resp.get("hits", {}).get("hits", [])
+    if not hits:
+        return None
+    return hits[0].get("_source") or None
+
+
 def _classify_ssh(event_count: int | None, threshold: int | None) -> str:
     if not event_count or not threshold:
         return "unknown"
@@ -260,4 +313,21 @@ def build_sql_inject_collector() -> ThresholdCollector:
         rule_names=SQL_INJECTION_RULE_NAMES,
         classify_fn=_classify_sql_inject,
         fetch_sample_event=_fetch_sql_inject_sample_event,
+    )
+
+
+def build_log_tampering_collector() -> ThresholdCollector:
+    from common import STORAGE_BASE
+
+    storage = STORAGE_BASE / "log_tampering"
+    return ThresholdCollector(
+        collector_id="log_tampering",
+        storage_dir=storage,
+        db_filename="log_tampering_alerts.db",
+        export_dir=storage / "exports",
+        rule_names=LOG_TAMPERING_RULE_NAMES,
+        classify_fn=None,
+        fetch_sample_event=_fetch_log_tampering_sample_event,
+        custom_normalize_fn=normalize_log_tampering_alert,
+        after_insert=after_log_tampering_insert,
     )

@@ -1,0 +1,29 @@
+{
+  "export_path": "D:\\CyberProjects\\SOC-AI\\app\\storage\\ssh\\exports\\incident_1\\incident_1.json",
+  "collector_id": "ssh",
+  "incident_id": 1,
+  "source_ip": "192.168.1.136",
+  "llm_decision": {
+    "classification": "SSH Brute Force",
+    "confidence": 0.94,
+    "severity": "high",
+    "risk_score": 78,
+    "recommended_playbook": "manual_review",
+    "false_positive_likelihood": 0.04,
+    "recommended_actions": [
+      "send_alert",
+      "create_case",
+      "manual_review"
+    ],
+    "explanation": "Multiple SSH brute force attempts from internal IP 192.168.1.136 targeting root, with high attempt rate (~99/min) and repeated failures, indicating a credential guessing attack.",
+    "model_version": "nvidia/nemotron-3-super-120b-a12b:free",
+    "prompt_version": "1.0.0",
+    "latency_seconds": 36.386938
+  },
+  "policy": {
+    "final_action": "IGNORE",
+    "reason_code": "already_blocked",
+    "human_reason": "IP is already on the blocklist."
+  },
+  "blocklist_updated": false
+}

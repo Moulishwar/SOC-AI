@@ -47,14 +47,22 @@ def test_run_threshold_poll_once_inserts_when_new():
     uri = "file:runner_poll_test?mode=memory&cache=shared"
     connection_cm = _shared_memory_db_cm(uri)
 
+    seen: list[tuple] = []
+
+    def after_insert(raw, normalized):
+        seen.append((raw.get("kibana.alert.uuid"), normalized.get("attack_type")))
+
     n = run_threshold_poll_once(
         es,
         time_window="now-5m",
         threshold_query=q,
         normalize_fn=normalize_sql_inject_alert,
         connection_cm=connection_cm,
+        after_insert=after_insert,
     )
     assert n == 1
+    assert len(seen) == 1
+    assert seen[0][0] == "new-alert-id-xyz"
 
     # Same alert_id in the same shared DB: second poll inserts 0
     n2 = run_threshold_poll_once(
@@ -63,5 +71,7 @@ def test_run_threshold_poll_once_inserts_when_new():
         threshold_query=q,
         normalize_fn=normalize_sql_inject_alert,
         connection_cm=connection_cm,
+        after_insert=after_insert,
     )
     assert n2 == 0
+    assert len(seen) == 1

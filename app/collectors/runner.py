@@ -19,9 +19,13 @@ def run_threshold_poll_once(
     threshold_query: ThresholdTermsQuery,
     normalize_fn: Callable[[dict], dict],
     connection_cm: Callable[[], AbstractContextManager[sqlite3.Connection]],
+    after_insert: Callable[[dict, dict], None] | None = None,
 ) -> int:
     """
     Fetch hits, normalize, insert. ``connection_cm`` returns a DB connection context manager.
+
+    If ``after_insert`` is set, it is called with ``(raw, normalized)`` only when a new row
+    was inserted (not a duplicate alert_id).
     """
     hits = threshold_query.fetch_hits(es, time_window)
     inserted = 0
@@ -35,4 +39,6 @@ def run_threshold_poll_once(
             normalized["alert_id"] = alert_id
             if insert_alert(conn, normalized, raw):
                 inserted += 1
+                if after_insert is not None:
+                    after_insert(raw, normalized)
     return inserted
