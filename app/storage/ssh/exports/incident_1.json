@@ -136,8 +136,8 @@
       "agent": {
         "name": "ubuntu",
         "id": "36967fdb-d176-46bf-abd9-9ba614660113",
-        "type": "filebeat",
         "ephemeral_id": "8b65e219-076f-4e19-b42e-772c6914d92b",
+        "type": "filebeat",
         "version": "9.3.1"
       },
       "process": {
@@ -147,11 +147,11 @@
         "file": {
           "path": "/var/log/auth.log"
         },
-        "offset": 3208265,
+        "offset": 3185029,
         "syslog": {
           "hostname": "ubuntu",
           "appname": "sshd",
-          "procid": "31753"
+          "procid": "31712"
         }
       },
       "elastic_agent": {
@@ -161,17 +161,17 @@
       },
       "source": {
         "address": "192.168.1.136",
-        "port": 42188,
+        "port": 51274,
         "ip": "192.168.1.136"
       },
-      "message": "Failed password for root from 192.168.1.136 port 42188 ssh2",
+      "message": "Failed password for root from 192.168.1.136 port 51274 ssh2",
       "tags": [
         "system-auth"
       ],
       "input": {
         "type": "log"
       },
-      "@timestamp": "2026-03-17T08:48:32.000Z",
+      "@timestamp": "2026-03-17T08:47:18.000Z",
       "system": {
         "auth": {
           "ssh": {
@@ -205,8 +205,8 @@
           "kernel": "6.8.0-101-generic",
           "codename": "jammy",
           "name": "Ubuntu",
-          "family": "debian",
           "type": "linux",
+          "family": "debian",
           "version": "22.04.5 LTS (Jammy Jellyfish)",
           "platform": "ubuntu"
         },
@@ -226,7 +226,7 @@
       },
       "event": {
         "agent_id_status": "verified",
-        "ingested": "2026-03-17T08:48:43Z",
+        "ingested": "2026-03-17T08:47:31Z",
         "timezone": "+00:00",
         "kind": "event",
         "action": "ssh_login",
@@ -247,8 +247,8 @@
       "agent": {
         "name": "ubuntu",
         "id": "36967fdb-d176-46bf-abd9-9ba614660113",
-        "ephemeral_id": "8b65e219-076f-4e19-b42e-772c6914d92b",
         "type": "filebeat",
+        "ephemeral_id": "8b65e219-076f-4e19-b42e-772c6914d92b",
         "version": "9.3.1"
       },
       "process": {
@@ -258,11 +258,11 @@
         "file": {
           "path": "/var/log/auth.log"
         },
-        "offset": 3248745,
+        "offset": 3242293,
         "syslog": {
           "hostname": "ubuntu",
           "appname": "sshd",
-          "procid": "31833"
+          "procid": "31824"
         }
       },
       "elastic_agent": {
@@ -272,17 +272,17 @@
       },
       "source": {
         "address": "192.168.1.136",
-        "port": 38612,
+        "port": 39510,
         "ip": "192.168.1.136"
       },
-      "message": "Failed password for root from 192.168.1.136 port 38612 ssh2",
+      "message": "Failed password for root from 192.168.1.136 port 39510 ssh2",
       "tags": [
         "system-auth"
       ],
       "input": {
         "type": "log"
       },
-      "@timestamp": "2026-03-17T08:51:00.000Z",
+      "@timestamp": "2026-03-17T08:50:25.000Z",
       "system": {
         "auth": {
           "ssh": {
@@ -316,8 +316,8 @@
           "kernel": "6.8.0-101-generic",
           "codename": "jammy",
           "name": "Ubuntu",
-          "type": "linux",
           "family": "debian",
+          "type": "linux",
           "version": "22.04.5 LTS (Jammy Jellyfish)",
           "platform": "ubuntu"
         },
@@ -337,7 +337,7 @@
       },
       "event": {
         "agent_id_status": "verified",
-        "ingested": "2026-03-17T08:51:13Z",
+        "ingested": "2026-03-17T08:50:29Z",
         "timezone": "+00:00",
         "kind": "event",
         "action": "ssh_login",

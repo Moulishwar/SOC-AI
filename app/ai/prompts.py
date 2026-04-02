@@ -58,6 +58,7 @@ Field semantics:
 - "recommended_actions": array of strings; each value must be one of the allowed actions below (use only what fits the scenario).
 - "explanation": brief plain-text summary and rationale (one or two sentences), grounded in observable evidence.
 - Important: Any historical severity/risk labels may be absent by design. Infer severity and risk_score from behavioral evidence and context, not from pre-labeled severity fields.
+- Enrichment may include allowlisted (boolean), previously_blocked (boolean), and threat_intel (may be unconfigured with no abuse score). If allowlisted is true, do not recommend block_ip; prefer notify_only or manual_review. If previously_blocked is true, avoid recommending duplicate blocks; prefer manual_review or notify_only.
 
 Allowed values:
 

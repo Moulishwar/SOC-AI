@@ -1,0 +1,14 @@
+# Run once if table missing: nft -f /path/to/bootstrap.nft
+# inet filter: drop IPv4 sources in set "blocked"
+
+table inet soc_ai_blocklist {
+  set blocked {
+    type ipv4_addr
+    flags interval
+  }
+
+  chain input {
+    type filter hook input priority 0; policy accept;
+    ip saddr @blocked drop
+  }
+}

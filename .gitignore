@@ -19,3 +19,11 @@ app/storage/ssh/*.db-shm
 app/storage/sql_inject/*.db
 app/storage/sql_inject/*.db-wal
 app/storage/sql_inject/*.db-shm
+app/storage/log_tampering/*.db
+app/storage/log_tampering/*.db-wal
+app/storage/log_tampering/*.db-shm
+
+# SOC pipeline runtime (optional: keep local only)
+app/storage/audit/
+
+.env
